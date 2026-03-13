@@ -148,6 +148,13 @@ http://localhost:3000
 * Add user authentication
 
 ---
+## Technical Documentation
+
+A detailed explanation of the technical challenges encountered during the development of this project and the corresponding solutions can be found in the following document:
+
+📄 Technical Document:  
+[InvestLens Technical Documentation](./Technical_Document_InvestLens.pdf)
+---
 
 ## Author
 
