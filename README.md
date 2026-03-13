@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InvestLens – Portfolio Dashboard
 
-## Getting Started
+InvestLens is a **full-stack portfolio dashboard** that tracks stock investments and displays real-time market analytics.
+It fetches live stock data and calculates financial metrics such as **portfolio value, gain/loss, and sector distribution**.
 
-First, run the development server:
+The project demonstrates **API integration, financial calculations, and dashboard UI development** using modern web technologies.
 
-```bash
+---
+
+## Features
+
+* Live **stock price fetching** using external financial APIs
+* Portfolio analytics including:
+
+  * Total Investment
+  * Current Portfolio Value
+  * Gain / Loss calculation
+* Sector-wise investment summary
+* Financial metrics:
+
+  * P/E Ratio
+  * Earnings data
+* Automatic **data refresh every 15 seconds**
+* Clean dashboard UI with responsive layout
+* Full-stack implementation with backend API routes
+
+---
+
+## Tech Stack
+
+**Frontend**
+
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+
+**Backend**
+
+* Next.js API Routes (Node.js runtime)
+
+**External Financial Data**
+
+* Yahoo Finance (via `yahoo-finance2` library)
+
+---
+
+## Project Structure
+
+src/
+├── app/
+│ ├── api/stock/route.ts
+│ ├── page.tsx
+│ └── layout.tsx
+│
+├── components/
+│ ├── PortfolioTable.tsx
+│ └── SectorSummary.tsx
+│
+├── data/
+│ └── portfolio.ts
+│
+└── types/
+└── stock.ts
+
+---
+
+## How It Works
+
+1. The frontend loads the user’s portfolio data.
+2. For each stock, the backend API calls the financial data provider.
+3. The API returns:
+
+   * Current Market Price (CMP)
+   * P/E Ratio
+   * Earnings data
+4. The dashboard calculates:
+
+   * Investment value
+   * Current value
+   * Gain / Loss
+5. Data automatically refreshes every **15 seconds**.
+
+---
+
+## Key Financial Calculations
+
+Investment Value
+
+Purchase Price × Quantity
+
+Present Value
+
+Current Market Price × Quantity
+
+Gain / Loss
+
+Present Value − Investment Value
+
+Portfolio Percentage
+
+Investment / Total Investment × 100
+
+---
+
+## API Considerations
+
+External financial data sources such as Yahoo Finance and Google Finance do not provide fully stable public APIs.
+To retrieve financial data, the project uses an **unofficial library wrapper**, which fetches market data from Yahoo Finance.
+
+Considerations handled in the implementation:
+
+* **API limitations:** Unofficial APIs may change structure
+* **Rate limiting:** Requests are spaced using refresh intervals
+* **Data reliability:** Fallback values are used when data is unavailable
+
+---
+
+## Installation
+
+Clone the repository
+
+git clone https://github.com/KEERTHANA-M-2005/InvestLens.git
+
+Navigate into the project
+
+cd InvestLens
+
+Install dependencies
+
+npm install
+
+Run the development server
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open in browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Future Improvements
 
-To learn more about Next.js, take a look at the following resources:
+* Add portfolio performance charts
+* Integrate additional financial data sources
+* Support multiple portfolios
+* Add user authentication
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Author
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Developed as part of a **technical assignment for a full-stack developer interview**.
