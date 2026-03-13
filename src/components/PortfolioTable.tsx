@@ -20,6 +20,8 @@ export default function PortfolioTable({ stocks }: Props) {
           <th className="p-2 border">Investment</th>
           <th className="p-2 border">Portfolio %</th>
           <th className="p-2 border">CMP</th>
+          <th className="p-2 border">P/E Ratio</th>
+          <th className="p-2 border">Latest Earnings</th>
           <th className="p-2 border">Present Value</th>
           <th className="p-2 border">Gain / Loss</th>
           <th className="p-2 border">Exchange</th>
@@ -42,7 +44,11 @@ export default function PortfolioTable({ stocks }: Props) {
               <td className="p-2 border">{stock.quantity}</td>
               <td className="p-2 border">{investment}</td>
               <td className="p-2 border">{portfolioPercent}%</td>
+
               <td className="p-2 border">{stock.cmp ?? "Loading..."}</td>
+              <td className="p-2 border">{stock.peRatio ? stock.peRatio.toFixed(2): "-"}</td>
+              <td className="p-2 border">{stock.latestEarnings ?? "-"}</td>
+
               <td className="p-2 border">{presentValue}</td>
 
               <td

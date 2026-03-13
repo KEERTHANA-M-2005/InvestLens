@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import PortfolioTable from "../components/PortfolioTable"
+import SectorSummary from "../components/SectorSummary"
 import { portfolio } from "../data/portfolio"
 import { Stock } from "../types/stock"
 
@@ -19,7 +20,9 @@ export default function Home() {
 
           return {
             ...stock,
-            cmp: data.price ?? 0
+            cmp: data.price ?? 0,
+            peRatio: data.peRatio ?? null,
+            latestEarnings: data.earnings ?? null
           }
         })
       )
@@ -28,6 +31,13 @@ export default function Home() {
     }
 
     fetchPrices()
+
+    const interval = setInterval(() => {
+      fetchPrices()
+    }, 15000)
+
+    return () => clearInterval(interval)
+
   }, [])
 
   return (
@@ -37,6 +47,8 @@ export default function Home() {
       </h1>
 
       <PortfolioTable stocks={stocks} />
+
+      <SectorSummary stocks={stocks} />
     </main>
   )
 }

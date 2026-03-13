@@ -3,7 +3,6 @@ import YahooFinance from "yahoo-finance2"
 
 export const runtime = "nodejs"
 
-// create instance
 const yahooFinance = new YahooFinance()
 
 export async function GET(req: Request) {
@@ -18,14 +17,16 @@ export async function GET(req: Request) {
     const quote: any = await yahooFinance.quote(symbol)
 
     return NextResponse.json({
-      price: quote.regularMarketPrice ?? null
+      price: quote.regularMarketPrice ?? null,
+      peRatio: quote.trailingPE ?? null,
+      earnings: quote.epsTrailingTwelveMonths ?? null
     })
 
   } catch (error) {
     console.error("Stock API error:", error)
 
     return NextResponse.json({
-      error: "Failed to fetch stock price"
+      error: "Failed to fetch stock data"
     })
   }
 }
