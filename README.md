@@ -155,6 +155,12 @@ A detailed explanation of the technical challenges encountered during the develo
 📄 Technical Document:  
 [InvestLens Technical Documentation](./InvestLens_Document.pdf)
 ---
+## Live Deployment
+
+The application is deployed and accessible here:
+
+🔗 https://invest-lens-gamma.vercel.app/
+---
 
 ## Author
 
