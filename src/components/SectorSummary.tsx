@@ -28,36 +28,44 @@ export default function SectorSummary({ stocks }: Props) {
 
   return (
     <div className="mt-8">
-      <h2 className="text-xl font-semibold mb-4">Sector Summary</h2>
 
-      <table className="w-full border border-gray-300">
-        <thead className="bg-gray-200">
-          <tr>
-            <th className="p-2 border">Sector</th>
-            <th className="p-2 border">Total Investment</th>
-            <th className="p-2 border">Present Value</th>
-            <th className="p-2 border">Gain / Loss</th>
-          </tr>
-        </thead>
+      <h2 className="text-lg sm:text-xl font-semibold mb-4">
+        Sector Summary
+      </h2>
 
-        <tbody>
-          {Object.entries(sectors).map(([sector, data]: any) => (
-            <tr key={sector} className="text-center">
-              <td className="p-2 border">{sector}</td>
-              <td className="p-2 border">{data.investment}</td>
-              <td className="p-2 border">{data.presentValue}</td>
+      <div className="overflow-x-auto">
+        <table className="min-w-[600px] w-full border border-gray-300">
 
-              <td
-                className={`p-2 border font-semibold ${
-                  data.gainLoss >= 0 ? "text-green-600" : "text-red-600"
-                }`}
-              >
-                {data.gainLoss}
-              </td>
+          <thead className="bg-gray-200">
+            <tr>
+              <th className="p-2 border">Sector</th>
+              <th className="p-2 border">Total Investment</th>
+              <th className="p-2 border">Present Value</th>
+              <th className="p-2 border">Gain / Loss</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+            {Object.entries(sectors).map(([sector, data]: any) => (
+              <tr key={sector} className="text-center">
+                <td className="p-2 border">{sector}</td>
+                <td className="p-2 border">{data.investment}</td>
+                <td className="p-2 border">{data.presentValue}</td>
+
+                <td
+                  className={`p-2 border font-semibold ${
+                    data.gainLoss >= 0 ? "text-green-600" : "text-red-600"
+                  }`}
+                >
+                  {data.gainLoss}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+
+        </table>
+      </div>
+
     </div>
   )
 }
